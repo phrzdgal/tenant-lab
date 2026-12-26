@@ -10,3 +10,4 @@ def say_status():
 @app.get("/tenants/{tenant_id}")
 def get_tenant_id(tenant_id: Literal["a", "b"]):
     return {"tenant_id": tenant_id}
+
