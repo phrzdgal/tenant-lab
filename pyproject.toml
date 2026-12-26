@@ -1,0 +1,19 @@
+[project]
+name = "tenant-lab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "phrzdgal", email = "phiroze.khattra@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.168.5",
+]
+
+[project.scripts]
+tenant-lab = "tenant_lab:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
