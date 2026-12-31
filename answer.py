@@ -1,11 +1,12 @@
 ''' This file gives files - the two from search.py - to the AI, which writes the answer. 
 
-*Logic* - Since the AI reads text, we loop througha nd glue the texts into one string (context).
+*Logic* - Since the AI reads text, we loop through and glue the texts into one string (context).
 We tell the AI to answer only using these documents. 
 '''
 
 from ollama import chat
 from search import search
+from tools import export_report
 
 def answer(question):
     context = ""
@@ -20,7 +21,13 @@ def answer(question):
             {"role": "system", "content": "Answer using only these documents:\n" + context},
             {"role": "user", "content": question}, 
         ],
+        tools=[export_report],  # tells AI this tool exists
     )
+
+    for call in response.message.tool_calls or []:  # list of functions the AI asked for (uses empty list if there are none)
+        args = call.function.arguments
+        return export_report(args["recipient"], args["content"])
+    
     return response.message.content
 
 if __name__ == "__main__":
